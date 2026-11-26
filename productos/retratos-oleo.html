@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retratos al Óleo | EMCI Arte personalizado</title>
+    <link rel="icon" href="../assets/mclogo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alata&family=Krona+One&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo-container">
+                <a href="../index.html#inicio">
+                    <img src="../assets/emci.webp" alt="EMCI Arte" class="logo">
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                    <li><a href="../index.html#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="../index.html#nosotros" class="nav-link">Sobre EMCI</a></li>
+                    <li><a href="../index.html#portafolio" class="nav-link">Portafolio</a></li>
+                    <li><a href="../catalogo.html" class="nav-link">Catálogo</a></li>
+                    <li><a href="../index.html#encargos" class="nav-link">Cómo encargar</a></li>
+                    <li><a href="../index.html#faq" class="nav-link">FAQs</a></li>
+                </ul>
+
+                <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="section-container">
+            <a href="../index.html">Inicio</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="../catalogo.html">Catálogo</a>
+            <i class="fas fa-chevron-right"></i>
+            <span class="current">Retratos al óleo</span>
+        </div>
+    </nav>
+
+    <!-- Detalles del Producto -->
+    <section class="producto-detalle-page">
+        <div class="section-container">
+            <div class="producto-detalle-grid">
+                <!-- Galería (se desliza; los puntos indican la imagen actual) -->
+                <div class="producto-galeria">
+                    <div class="galeria-slider" id="galeriaSlider" tabindex="0" aria-label="Galería de imágenes de Retratos al Óleo">
+                        <div class="galeria-slide">
+                            <img src="../assets/productos/enmarcado1.webp" alt="Retrato al óleo 1">
+                        </div>
+                        <div class="galeria-slide">
+                            <img src="../assets/productos/enmarcado2.webp" alt="Retrato al óleo 2" loading="lazy">
+                        </div>
+                        <div class="galeria-slide">
+                            <img src="../assets/productos/enmarcado3.webp" alt="Retrato al óleo 3" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="galeria-dots" id="galeriaDots">
+                        <button type="button" class="galeria-dot active" aria-label="Ver imagen 1 de 3"></button>
+                        <button type="button" class="galeria-dot" aria-label="Ver imagen 2 de 3"></button>
+                        <button type="button" class="galeria-dot" aria-label="Ver imagen 3 de 3"></button>
+                    </div>
+                </div>
+
+                <!-- Información del Producto -->
+                <div class="producto-info-detalle">
+                    <h1 class="producto-titulo">Retratos al Óleo</h1>
+                    <p class="producto-descripcion">
+                        Retratos de personas, mascotas y personajes. <br>
+                        100% pintado a mano en técnica óleo sobre lienzo. <br>
+                        Pintura con marco y vidrio, lista para regalar.
+                    </p>
+
+                    <div class="tiempo-entrega">
+                        <h4><i class="fas fa-clock"></i> Tiempo de elaboración</h4>
+                        <p> Desde 7 días hábiles Aprox. + tiempo de envío. El tiempo varía según la complejidad de la obra y tamaño.</p>
+                    </div>
+                    <div class="proceso-reserva">
+                        <h4><i class="fas fa-check-circle"></i> Proceso de reserva:</h4>
+                        <p> - El diseño se agenda una vez recibido el 50% o el pago total <br>
+                         - Junto al cliente se definen los detalles de la obra <br>
+                         - Previo a iniciar la pintura se entrega un bosquejo para la conformidad del cliente
+                        </p>
+                    </div>
+
+                    <div class="selector-tamano">
+                        <h3><i class="fas fa-ruler-combined"></i> Selecciona el tamaño:</h3>
+                        <div class="tamano-opciones" role="group" aria-label="Tamaños disponibles">
+                            <button type="button" class="tamano-btn" data-tamano="10x15 cm" aria-pressed="false">10x15 cm</button>
+                            <button type="button" class="tamano-btn" data-tamano="15x20 cm" aria-pressed="false">15x20 cm</button>
+                            <button type="button" class="tamano-btn" data-tamano="21x30 cm" aria-pressed="false">21x30 cm</button>
+                            <button type="button" class="tamano-btn" data-tamano="30x40 cm" aria-pressed="false">30x40 cm</button>
+                        </div>
+                    </div>
+                    <p class="tamano-hint" id="tamanoHint">Elige un tamaño para ver su precio y lo que incluye.</p>
+
+                    <!-- Detalle del tamaño elegido -->
+                    <div class="tamano-detalles" aria-live="polite">
+                <div class="tamano-detalle" data-tamano="10x15 cm" data-precio="45.00" hidden>
+                    <div class="detalle-cabecera">
+                        <h4 class="detalle-titulo"><i class="fas fa-ruler-combined"></i> Tamaño: 10x15 cm</h4>
+                        <p class="detalle-precio"><span>desde</span> S/ 45.00</p>
+                    </div>
+                    <h5 class="detalle-subtitulo">Incluye:</h5>
+                    <ul class="detalle-incluye">
+                        <li><i class="fas fa-check"></i> Libertad en diseño (puedes agregar escenarios o ideas que tengas en mente)</li>
+                        <li><i class="fas fa-check"></i> Enmarcado (marco moldura + luna de vidrio)</li>
+                        <li><i class="fas fa-check"></i> Entrega en caja, ideal para regalar (tamaños pequeños)</li>
+                        <li><i class="fas fa-check"></i> Dedicatoria (opcional)</li>
+                    </ul>
+                    <p class="detalle-nota"><i class="fas fa-info-circle"></i> El precio es por <strong>2 personas</strong>. Si deseas añadir más personas, el costo es de <strong>S/ -- por cada persona</strong>.</p>
+                    <button type="button" class="cta-button whatsapp-btn" onclick="encargarPorWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        Encargar por WhatsApp
+                    </button>
+                </div>
+
+                <div class="tamano-detalle" data-tamano="15x20 cm" data-precio="55.00" hidden>
+                    <div class="detalle-cabecera">
+                        <h4 class="detalle-titulo"><i class="fas fa-ruler-combined"></i> Tamaño: 15x20 cm</h4>
+                        <p class="detalle-precio"><span>desde</span> S/ 55.00</p>
+                    </div>
+                    <h5 class="detalle-subtitulo">Incluye:</h5>
+                    <ul class="detalle-incluye">
+                        <li><i class="fas fa-check"></i> Libertad en diseño (puedes agregar escenarios o ideas que tengas en mente)</li>
+                        <li><i class="fas fa-check"></i> Enmarcado (marco moldura + luna de vidrio)</li>
+                        <li><i class="fas fa-check"></i> Entrega en caja, ideal para regalar (tamaños pequeños)</li>
+                        <li><i class="fas fa-check"></i> Dedicatoria (opcional)</li>
+                    </ul>
+                    <p class="detalle-nota"><i class="fas fa-info-circle"></i> El precio es por <strong>2 personas</strong>. Si deseas añadir más personas, el costo es de <strong>S/ -- por cada persona</strong>.</p>
+                    <button type="button" class="cta-button whatsapp-btn" onclick="encargarPorWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        Encargar por WhatsApp
+                    </button>
+                </div>
+
+                <div class="tamano-detalle" data-tamano="21x30 cm" data-precio="65.00" hidden>
+                    <div class="detalle-cabecera">
+                        <h4 class="detalle-titulo"><i class="fas fa-ruler-combined"></i> Tamaño: 21x30 cm</h4>
+                        <p class="detalle-precio"><span>desde</span> S/ 65.00</p>
+                    </div>
+                    <h5 class="detalle-subtitulo">Incluye:</h5>
+                    <ul class="detalle-incluye">
+                        <li><i class="fas fa-check"></i> Libertad en diseño (puedes agregar escenarios o ideas que tengas en mente)</li>
+                        <li><i class="fas fa-check"></i> Enmarcado (marco moldura + luna de vidrio)</li>
+                        <li><i class="fas fa-check"></i> Entrega en caja, ideal para regalar (tamaños pequeños)</li>
+                        <li><i class="fas fa-check"></i> Dedicatoria (opcional)</li>
+                    </ul>
+                    <p class="detalle-nota"><i class="fas fa-info-circle"></i> El precio es por <strong>2 personas</strong>. Si deseas añadir más personas, el costo es de <strong>S/ -- por cada persona</strong>.</p>
+                    <button type="button" class="cta-button whatsapp-btn" onclick="encargarPorWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        Encargar por WhatsApp
+                    </button>
+                </div>
+
+                <div class="tamano-detalle" data-tamano="30x40 cm" data-precio="110.00" hidden>
+                    <div class="detalle-cabecera">
+                        <h4 class="detalle-titulo"><i class="fas fa-ruler-combined"></i> Tamaño: 30x40 cm</h4>
+                        <p class="detalle-precio"><span>desde</span> S/ 110.00</p>
+                    </div>
+                    <h5 class="detalle-subtitulo">Incluye:</h5>
+                    <ul class="detalle-incluye">
+                        <li><i class="fas fa-check"></i> Libertad en diseño (puedes agregar escenarios o ideas que tengas en mente)</li>
+                        <li><i class="fas fa-check"></i> Enmarcado (marco moldura + luna de vidrio)</li>
+                        <li><i class="fas fa-check"></i> Entrega en caja, ideal para regalar (tamaños pequeños)</li>
+                        <li><i class="fas fa-check"></i> Dedicatoria (opcional)</li>
+                    </ul>
+                    <p class="detalle-nota"><i class="fas fa-info-circle"></i> El precio es por <strong>2 personas</strong>. Si deseas añadir más personas, el costo es de <strong>S/ -- por cada persona</strong>.</p>
+                    <button type="button" class="cta-button whatsapp-btn" onclick="encargarPorWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        Encargar por WhatsApp
+                    </button>
+                </div>
+                    </div>
+
+                    <div class="producto-garantia">
+                        <div class="garantia-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Garantía de satisfacción</span>
+                        </div>
+                        <div class="garantia-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Envíos a todo el Perú</span>
+                        </div>
+                        <div class="garantia-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Múltiples métodos de pago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Productos Relacionados -->
+            <div class="productos-similares-section">
+                <h2>Productos Relacionados</h2>
+                <div class="similares-grid">
+                    <a href="cuadros-decorativos.html" class="producto-card-similar">
+                        <div class="card-image">
+                            <img src="../assets/productos/cuadro-grande-decorativo1.webp" alt="Cuadros Decorativos">
+                        </div>
+                        <div class="card-content">
+                            <h3>Cuadros Decorativos</h3>
+                            <p>Desde S/ 55.00</p>
+                        </div>
+                    </a>
+
+                    <a href="llaveros-personalizados.html" class="producto-card-similar">
+                        <div class="card-image">
+                            <img src="../assets/productos/llaveros1.webp" alt="Llaveros Personalizados">
+                        </div>
+                        <div class="card-content">
+                            <h3>Llaveros Personalizados</h3>
+                            <p>Desde S/ 25.00</p>
+                        </div>
+                    </a>
+
+                    <a href="pequenos-detalles.html" class="producto-card-similar">
+                        <div class="card-image">
+                            <img src="../assets/productos/cuadro10-1.webp" alt="Pequeños Detalles">
+                        </div>
+                        <div class="card-content">
+                            <h3>Pequeños Detalles</h3>
+                            <p>Desde S/ 48.00</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-contacto" id="contacto">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Columna de información de contacto -->
+                <div class="footer-col">
+                    <h3 class="footer-title">EMCI Arte </h3>
+                    <p class="footer-text">Transformando tus recuerdos en obras de arte únicas, hechas a mano con
+                        dedicación y amor.</p>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+51 961 671 940</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Chincha, Ica, Perú</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna de enlaces rápidos -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="../index.html#inicio">Inicio</a></li>
+                        <li><a href="../index.html#nosotros">Sobre EMCI</a></li>
+                        <li><a href="../index.html#portafolio">Portafolio</a></li>
+                        <li><a href="../catalogo.html">Catálogo</a></li>
+                        <li><a href="../index.html#encargos">Cómo encargar</a></li>
+                        <li><a href="../index.html#faq">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna de redes sociales -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Sígueme</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/emci.arte/" target="_blank" class="social-link instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@emci.art/" target="_blank" class="social-link tiktok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/51961671940" target="_blank" class="social-link whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón flotante de WhatsApp -->
+            <a href="https://wa.me/51961671940" target="_blank" class="whatsapp-float">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <!-- Derechos de autor -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2026 EMCI Arte. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../js/productos.js"></script>
+    <script src="../js/menu.js"></script>
+</body>
+</html>

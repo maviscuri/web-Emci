@@ -1,97 +1,7 @@
-// Versión mejorada con Intersection Observer
-document.addEventListener("DOMContentLoaded", function () {
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-link");
+// Página de inicio: carrusel del hero, animaciones, pasos deslizables y FAQ.
+// (El menú hamburguesa y el comportamiento de la barra están en menu.js)
 
-  // Configuración del Observer
-  const observerOptions = {
-    root: null,
-    rootMargin: "-20% 0px -70% 0px",
-    threshold: 0,
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute("id");
-
-        // Remover active de todos los enlaces
-        navLinks.forEach((link) => {
-          link.classList.remove("active");
-          if (link.getAttribute("href") === `#${id}`) {
-            link.classList.add("active");
-          }
-        });
-      }
-    });
-  }, observerOptions);
-
-  // Observar cada sección
-  sections.forEach((section) => {
-    observer.observe(section);
-  });
-
-  // Navegación suave
-  navLinks.forEach((link) => {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-
-      const targetId = this.getAttribute("href");
-      const targetSection = document.querySelector(targetId);
-
-      if (targetSection) {
-        // Cerrar menú móvil si está abierto
-        if (hamburger.classList.contains("active")) {
-          hamburger.classList.remove("active");
-          navMenu.classList.remove("active");
-        }
-
-        // Scroll suave
-        targetSection.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-
-        // Actualizar URL
-        history.pushState(null, null, targetId);
-      }
-    });
-  });
-});
-// Header Sticky Effect
-window.addEventListener("scroll", function () {
-  const header = document.querySelector(".main-header");
-  if (window.scrollY > 100) {
-    header.classList.add("scrolled");
-  } else {
-    header.classList.remove("scrolled");
-  }
-});
-
-// Hamburger Menu Toggle
-const hamburger = document.getElementById("hamburger");
-const navMenu = document.querySelector(".nav-menu");
-
-hamburger.addEventListener("click", function () {
-  hamburger.classList.toggle("active");
-  navMenu.classList.toggle("active");
-});
-
-// Close mobile menu when clicking on a link
-document.querySelectorAll(".nav-link").forEach((link) => {
-  link.addEventListener("click", function () {
-    hamburger.classList.remove("active");
-    navMenu.classList.remove("active");
-
-    // Update active link
-    document
-      .querySelectorAll(".nav-link")
-      .forEach((l) => l.classList.remove("active"));
-    this.classList.add("active");
-  });
-});
-
-// Carousel 
+// Carrusel del hero
 class Carousel {
   constructor() {
     this.track = document.querySelector(".carousel-track");
@@ -107,23 +17,18 @@ class Carousel {
   }
 
   init() {
-    // Event listeners
     this.prevBtn.addEventListener("click", () => this.prevSlide());
     this.nextBtn.addEventListener("click", () => this.nextSlide());
 
-    // Dot navigation
     this.dots.forEach((dot, index) => {
       dot.addEventListener("click", () => this.goToSlide(index));
     });
 
-    // Auto slide
     this.startAutoSlide();
 
-    // Pause auto slide on hover
     this.track.addEventListener("mouseenter", () => this.stopAutoSlide());
     this.track.addEventListener("mouseleave", () => this.startAutoSlide());
 
-    // Touch/swipe support for mobile
     this.addTouchSupport();
   }
 
@@ -144,22 +49,20 @@ class Carousel {
   }
 
   updateCarousel() {
-    // Update track position
     this.track.style.transform = `translateX(-${this.currentSlide * 100}%)`;
 
-    // Update active slide
     this.slides.forEach((slide) => slide.classList.remove("active"));
     this.slides[this.currentSlide].classList.add("active");
 
-    // Update dots
     this.dots.forEach((dot) => dot.classList.remove("active"));
     this.dots[this.currentSlide].classList.add("active");
   }
 
   startAutoSlide() {
+    this.stopAutoSlide();
     this.autoSlideInterval = setInterval(() => {
       this.nextSlide();
-    }, 5000); // Change slide every 5 seconds
+    }, 5000);
   }
 
   stopAutoSlide() {
@@ -197,71 +100,90 @@ class Carousel {
   }
 }
 
-// Product Cards Interaction
-document.querySelectorAll(".producto-card").forEach((card) => {
-  card.addEventListener("click", function () {
-    const category = this.getAttribute("data-category");
-    // redirige a la página de categoría 
-    console.log("Categoría seleccionada:", category);
-    // window.location.href = `/categorias/${category}`;
-  });
-});
-
-// Smooth Scroll for CTA Button
-document.querySelector(".cta-button").addEventListener("click", function (e) {
-  e.preventDefault();
-  const target = document.querySelector(this.getAttribute("href"));
-  target.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
-  });
-});
-
-// Initialize when DOM is loaded
 document.addEventListener("DOMContentLoaded", function () {
   new Carousel();
+  iniciarCinta();
 
-  // Add scroll animation for product cards
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: "0px 0px -50px 0px",
+  // Pasos de "Cómo encargar": botones para desplazarse hacia los lados
+  const pasosGrid = document.getElementById("pasosGrid");
+  const pasosPrev = document.querySelector(".pasos-btn.prev");
+  const pasosNext = document.querySelector(".pasos-btn.next");
+
+  if (pasosGrid && pasosPrev && pasosNext) {
+    const desplazar = (direccion) => {
+      const card = pasosGrid.querySelector(".paso-card");
+      const gap = parseFloat(getComputedStyle(pasosGrid).columnGap) || 24;
+      const ancho = card ? card.offsetWidth + gap : 320;
+      pasosGrid.scrollBy({ left: direccion * ancho, behavior: "smooth" });
+    };
+    pasosPrev.addEventListener("click", () => desplazar(-1));
+    pasosNext.addEventListener("click", () => desplazar(1));
+  }
+});
+
+// Cinta de anuncios: repite el texto para llenar el ancho y lo desplaza de izquierda a derecha
+function iniciarCinta() {
+  const cinta = document.querySelector(".cinta-anuncio");
+  const track = cinta && cinta.querySelector(".cinta-track");
+  const original = track && track.querySelector(".cinta-grupo");
+  if (!original) return;
+
+  const plantilla = original.cloneNode(true);
+  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const construir = () => {
+    track.innerHTML = "";
+    if (sinMovimiento.matches) {
+      track.appendChild(plantilla.cloneNode(true));
+      return;
+    }
+
+    // medir el ancho de un grupo
+    track.appendChild(plantilla.cloneNode(true));
+    const ancho = track.firstElementChild.offsetWidth || 1;
+    track.innerHTML = "";
+
+    // dos mitades idénticas, cada una más ancha que la pantalla, para un bucle sin saltos
+    const copias = Math.ceil(cinta.offsetWidth / ancho) + 1;
+    for (let mitad = 0; mitad < 2; mitad++) {
+      const set = document.createElement("div");
+      set.className = "cinta-set";
+      for (let i = 0; i < copias; i++) {
+        const grupo = plantilla.cloneNode(true);
+        if (mitad || i) grupo.setAttribute("aria-hidden", "true");
+        set.appendChild(grupo);
+      }
+      track.appendChild(set);
+    }
+    track.style.setProperty("--cinta-duracion", `${(copias * ancho) / 60}s`); // ~60 px por segundo
   };
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll(".producto-card").forEach((card) => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-    card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
-    observer.observe(card);
+  let temporizador;
+  window.addEventListener("resize", () => {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(construir, 200);
   });
-});
+  sinMovimiento.addEventListener("change", construir);
+  construir();
+}
 
 // FAQ Accordion
 const faqQuestions = document.querySelectorAll(".faq-question");
 faqQuestions.forEach((question) => {
+  question.setAttribute("aria-expanded", "false");
   question.addEventListener("click", () => {
     question.classList.toggle("active");
     const answer = question.nextElementSibling;
+    const abierto = question.classList.contains("active");
 
-    if (question.classList.contains("active")) {
-      answer.style.maxHeight = answer.scrollHeight + "px";
-    } else {
-      answer.style.maxHeight = "0";
-    }
+    question.setAttribute("aria-expanded", abierto ? "true" : "false");
+    answer.style.maxHeight = abierto ? answer.scrollHeight + "px" : "0";
   });
 });
 
-// FOOTER Efecto de aparición al hacer scroll
+// FOOTER: efecto de aparición al hacer scroll
 const footerCols = document.querySelectorAll(".footer-col");
-const observer2 = new IntersectionObserver(
+const footerObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry, index) => {
       if (entry.isIntersecting) {
@@ -279,29 +201,24 @@ footerCols.forEach((col) => {
   col.style.opacity = "0";
   col.style.transform = "translateY(20px)";
   col.style.transition = "opacity 0.5s ease, transform 0.5s ease";
-  observer2.observe(col);
+  footerObserver.observe(col);
 });
 
-//animaciones de titulo de la pagina de inicio
+// Animaciones de los títulos de sección
 const headers = document.querySelectorAll(".section-header");
 
-const observer = new IntersectionObserver(
-  (entries, observer) => {
-    entries.forEach(entry => {
+const headerObserver = new IntersectionObserver(
+  (entries, obs) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add(
-          "animate__animated",
-          "animate__fadeInDown"
-        );
-        observer.unobserve(entry.target); // se anima solo una vez
+        entry.target.classList.add("animate__animated", "animate__fadeInDown");
+        obs.unobserve(entry.target); // se anima solo una vez
       }
     });
   },
-  {
-    threshold: 0.3 // cuando el 30% del elemento es visible
-  }
+  { threshold: 0.3 }
 );
 
-headers.forEach(header => {
-  observer.observe(header);
+headers.forEach((header) => {
+  headerObserver.observe(header);
 });
