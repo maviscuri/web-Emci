@@ -66,87 +66,26 @@ class SistemaProductos {
         });
     }
 
-    // ---------- Llaveros: personas / mascotas extra (máximo entre ambas) ----------
-    inicializarConfiguradores() {
-        document.querySelectorAll('.configurador').forEach((cfg) => {
-            const base = parseFloat(cfg.dataset.base);
-            const extra = parseFloat(cfg.dataset.extra);
-            const max = parseInt(cfg.dataset.max, 10);
-            const estado = { personas: 0, mascotas: 0 };
 
-            cfg.querySelector('.config-base-precio').textContent = this.formatear(base);
-            cfg.querySelectorAll('.extra-precio').forEach((el) => {
-                el.textContent = `+${this.formatear(extra)} c/u`;
-            });
+  // ---------- WhatsApp ----------
+encargarPorWhatsApp() {
+    if (!this.detalleActual) return;
 
-            const render = () => {
-                const n = estado.personas + estado.mascotas;
-                const total = base + n * extra;
+    const url = `https://wa.me/${this.telefono}?text=${encodeURIComponent(this.generarMensaje())}`;
+    window.open(url, '_blank');
+}
 
-                cfg.querySelector('[data-valor="personas"]').textContent = estado.personas;
-                cfg.querySelector('[data-valor="mascotas"]').textContent = estado.mascotas;
-                cfg.querySelector('.config-resumen').textContent =
-                    `Configuración actual: ${1 + n} de ${1 + max} figuras (personas/mascotas).`;
-                cfg.querySelector('.config-total-valor').textContent = this.formatear(total);
+generarMensaje() {
+    const d = this.detalleActual;
 
-                cfg.querySelectorAll('[data-accion="mas"]').forEach((b) => { b.disabled = n >= max; });
-                cfg.querySelectorAll('[data-accion="menos"]').forEach((b) => { b.disabled = estado[b.dataset.tipo] === 0; });
+    const mensaje = `¡Hola EMCI Arte!\n\n` +
+        `Estoy interesad@ en encargar el siguiente producto:\n\n` +
+        `* ${this.producto}\n` +
+        `* ${d.dataset.tamano}\n` +
+        `*Precio:* ${this.formatear(d.dataset.precio)}\n\n` +
+        `Me gustaría saber...`;
 
-                cfg.dataset.personas = estado.personas;
-                cfg.dataset.mascotas = estado.mascotas;
-                cfg.dataset.total = total.toFixed(2);
-            };
-
-            cfg.addEventListener('click', (e) => {
-                const btn = e.target.closest('[data-accion]');
-                if (!btn || btn.disabled) return;
-                const tipo = btn.dataset.tipo;
-                if (btn.dataset.accion === 'mas' && estado.personas + estado.mascotas < max) estado[tipo]++;
-                if (btn.dataset.accion === 'menos' && estado[tipo] > 0) estado[tipo]--;
-                render();
-            });
-
-            cfg.querySelector('.btn-reiniciar').addEventListener('click', () => {
-                estado.personas = 0;
-                estado.mascotas = 0;
-                render();
-            });
-
-            render();
-        });
-    }
-
-    formatear(valor) {
-        return `S/ ${Number(valor).toFixed(2)}`;
-    }
-
-    // ---------- WhatsApp ----------
-    encargarPorWhatsApp() {
-        if (!this.detalleActual) return;
-
-        const url = `https://wa.me/${this.telefono}?text=${encodeURIComponent(this.generarMensaje())}`;
-        window.open(url, '_blank');
-    }
-
-    generarMensaje() {
-        const d = this.detalleActual;
-        const cfg = d.querySelector('.configurador');
-
-        let mensaje = `¡Hola EMCI Arte!\n\n` +
-            `Estoy interesad@ en encargar el siguiente producto:\n\n` +
-            `* ${this.producto}\n` +
-            `*TAMAÑO:* ${d.dataset.tamano}\n`;
-
-        if (cfg) {
-            mensaje += `*PERSONAS EXTRA:* ${cfg.dataset.personas}\n` +
-                `*MASCOTAS EXTRA:* ${cfg.dataset.mascotas}\n` +
-                `*PRECIO REFERENCIAL:* ${this.formatear(cfg.dataset.total)}\n\n`;
-        } else {
-            mensaje += `*PRECIO REFERENCIAL:* desde ${this.formatear(d.dataset.precio)}\n\n`;
-        }
-
-        return mensaje + `Me gustaría saber:`;
-    }
+    return mensaje;
 }
 
 document.addEventListener('DOMContentLoaded', function () {
