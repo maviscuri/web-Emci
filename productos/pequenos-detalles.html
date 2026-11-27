@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
         href="https://fonts.googleapis.com/css2?family=Alata&family=Krona+One&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
 </head>
+
 <body>
     <!-- Header -->
     <header class="main-header">
@@ -31,7 +33,8 @@
                     <li><a href="../index.html#faq" class="nav-link">FAQs</a></li>
                 </ul>
 
-                <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Abrir menú" aria-expanded="false">
+                <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Abrir menú"
+                    aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -57,17 +60,19 @@
             <div class="producto-detalle-grid">
                 <!-- Galería (se desliza; los puntos indican la imagen actual) -->
                 <div class="producto-galeria">
-                    <div class="galeria-slider" id="galeriaSlider" tabindex="0" aria-label="Galería de imágenes de Pequeños Detalles">
+                    <div class="galeria-slider" id="galeriaSlider" tabindex="0"
+                        aria-label="Galería de imágenes de Pequeños Detalles">
                         <div class="galeria-slide">
                             <img src="../assets/productos/mini-haku.webp" alt="mini retrato">
                         </div>
                         <div class="galeria-slide">
-                            <img src="../assets/productos/iman-shanti.webp" alt="Retrato de mascota con marco imantado" loading="lazy">
-                        </div>                                                                     
+                            <img src="../assets/productos/iman-shanti.webp" alt="Retrato de mascota con marco imantado"
+                                loading="lazy">
+                        </div>
                     </div>
                     <div class="galeria-dots" id="galeriaDots">
                         <button type="button" class="galeria-dot active" aria-label="Ver imagen 1 de 2"></button>
-                        <button type="button" class="galeria-dot" aria-label="Ver imagen 2 de 2"></button>                   
+                        <button type="button" class="galeria-dot" aria-label="Ver imagen 2 de 2"></button>
                     </div>
                 </div>
 
@@ -75,107 +80,112 @@
                 <div class="producto-info-detalle">
                     <h1 class="producto-titulo">Pequeños Detalles</h1>
                     <p class="producto-descripcion">
-                        Pequeñas pinturas en mini marcos dorados y marcos imantados, ideales para regalar o decorar rincones especiales.
+                        Pequeñas pinturas en mini marcos dorados y marcos imantados, ideales para regalar o decorar
+                        rincones especiales.
                     </p>
 
                     <div class="tiempo-entrega">
                         <h4><i class="fas fa-clock"></i> Tiempo de elaboración</h4>
-                        <p> 7 días hábiles + tiempo de envío.<br>
- El tiempo de entrega puede variar según agenda.</p>
+                        <p> 10 días hábiles + tiempo de envío. <br>
+                            El tiempo varía según el tamaño y disponibilidad de agenda.</p>
                     </div>
                     <div class="proceso-reserva">
                         <h4><i class="fas fa-check-circle"></i> Proceso de reserva:</h4>
                         <p> - Agendo tu pedido una vez recibido el 50% de adelanto o el pago total. <br>
-                         - Coordinamos juntos los detalles de tu obra. <br>
-                         - Antes de pintar, te comparto un bosquejo para tu aprobación.
+                            - Coordinamos juntos los detalles de tu obra. <br>
+                            - Antes de pintar, te comparto un bosquejo para tu aprobación.
                         </p>
                     </div>
 
                     <div class="selector-tamano">
                         <h3><i class="fas fa-ruler-combined"></i> Selecciona el tamaño:</h3>
                         <div class="tamano-opciones" role="group" aria-label="Tamaños disponibles">
-                            <button type="button" class="tamano-btn" data-tamano="3x2 cm" aria-pressed="false">3x2 cm</button>
-                            <button type="button" class="tamano-btn" data-tamano="6x4.5 cm" aria-pressed="false">6x4.5 cm</button>                           
+                            <button type="button" class="tamano-btn" data-tamano="3x2 cm" aria-pressed="false">3x2
+                                cm</button>
+                            <button type="button" class="tamano-btn" data-tamano="6x4.5 cm" aria-pressed="false">6x4.5
+                                cm</button>
                         </div>
                     </div>
                     <p class="tamano-hint" id="tamanoHint">Elige un tamaño para ver su precio y lo que incluye.</p>
 
                     <!-- Detalle del tamaño elegido -->
                     <div class="tamano-detalles" aria-live="polite">
-                <div class="tamano-detalle" data-tamano="3x2 cm" data-precio="30.00" hidden>
-                    <div class="detalle-cabecera">
-                        <h4 class="detalle-titulo"><i class="fas fa-ruler-combined"></i> Tamaño: 3x2 cm</h4>
-                        <p class="detalle-precio"><span>desde</span> S/ 30.00</p>
+                        <div class="tamano-detalle" data-tamano="3x2 cm" data-precio="30.00" hidden>
+                            <div class="detalle-cabecera">
+                                <h4 class="detalle-titulo"><i class="fas fa-ruler-combined"></i> Tamaño: 3x2 cm</h4>
+                                <p class="detalle-precio"><span>desde</span> S/ 30.00</p>
+                            </div>
+                            <h5 class="detalle-subtitulo">Incluye:</h5>
+                            <ul class="detalle-incluye">
+                                <li><i class="fas fa-check"></i> Mini retrato pintado con acrílico.</li>
+                                <li><i class="fas fa-check"></i> Mini marco dorado.</li>
+                                <li><i class="fas fa-check"></i> Sellado en resina.</li>
+                                <li><i class="fas fa-check"></i> Imantado en la parte posterior.</li>
+                            </ul>
+                            <button type="button" class="cta-button whatsapp-btn" onclick="encargarPorWhatsApp()">
+                                <i class="fab fa-whatsapp"></i>
+                                Encargar por WhatsApp
+                            </button>
+                        </div>
+
+                        <div class="tamano-detalle" data-tamano="6x4.5 cm" data-precio="30.00" hidden>
+                            <div class="detalle-cabecera">
+                                <h4 class="detalle-titulo"><i class="fas fa-ruler-combined"></i> Tamaño: 6x4.5 cm</h4>
+                                <p class="detalle-precio"><span>desde</span> S/ 30.00</p>
+                            </div>
+                            <h5 class="detalle-subtitulo">Incluye:</h5>
+                            <ul class="detalle-incluye">
+                                <li><i class="fas fa-check"></i> Mini retrato pintado con acrílico. </li>
+                                <li><i class="fas fa-check"></i> Marco magnético (colores a escoger según
+                                    disponibilidad).</li>
+                                <li><i class="fas fa-check"></i> Barnizado</li>
+                            </ul>
+                            <button type="button" class="cta-button whatsapp-btn" onclick="encargarPorWhatsApp()">
+                                <i class="fab fa-whatsapp"></i>
+                                Encargar por WhatsApp
+                            </button>
+                        </div>
+
                     </div>
-                    <h5 class="detalle-subtitulo">Incluye:</h5>
-                    <ul class="detalle-incluye">
-                        <li><i class="fas fa-check"></i> Mini retrato pintado con acrílico.</li>
-                        <li><i class="fas fa-check"></i> Mini marco dorado.</li>
-                        <li><i class="fas fa-check"></i> Sellado en resina.</li>
-                        <li><i class="fas fa-check"></i> Imantado en la parte posterior.</li>
-                    </ul>
-                    <button type="button" class="cta-button whatsapp-btn" onclick="encargarPorWhatsApp()">
-                        <i class="fab fa-whatsapp"></i>
-                        Encargar por WhatsApp
-                    </button>
                 </div>
 
-                <div class="tamano-detalle" data-tamano="6x4.5 cm" data-precio="30.00" hidden>
-                    <div class="detalle-cabecera">
-                        <h4 class="detalle-titulo"><i class="fas fa-ruler-combined"></i> Tamaño: 6x4.5 cm</h4>
-                        <p class="detalle-precio"><span>desde</span> S/ 30.00</p>
+                <!-- Productos Relacionados -->
+                <div class="productos-similares-section">
+                    <h2>Productos Relacionados</h2>
+                    <div class="similares-grid">
+                        <a href="llaveros-personalizados.html" class="producto-card-similar">
+                            <div class="card-image">
+                                <img src="../assets/productos/llavero-lunita.webp" alt="Llaveros Personalizados">
+                            </div>
+                            <div class="card-content">
+                                <h3>Llaveros Personalizados</h3>
+                                <p>Desde S/ 35.00</p>
+                            </div>
+                        </a>
+
+                        <a href="bookmarks-personalizados.html" class="producto-card-similar">
+                            <div class="card-image">
+                                <img src="../assets/productos/separador-almendroenflor.webp"
+                                    alt="Bookmarks Personalizados">
+                            </div>
+                            <div class="card-content">
+                                <h3>Bookmarks Personalizados</h3>
+                                <p> S/ 25.00</p>
+                            </div>
+                        </a>
+
+                        <a href="cuadros-decorativos.html" class="producto-card-similar">
+                            <div class="card-image">
+                                <img src="../assets/productos/decorativo-flores.webp" alt="Cuadros Decorativos">
+                            </div>
+                            <div class="card-content">
+                                <h3>Cuadros Decorativos</h3>
+                                <p>Desde S/ 45.00</p>
+                            </div>
+                        </a>
                     </div>
-                    <h5 class="detalle-subtitulo">Incluye:</h5>
-                    <ul class="detalle-incluye">
-                        <li><i class="fas fa-check"></i> Mini retrato pintado con acrílico. </li>
-                        <li><i class="fas fa-check"></i> Marco magnético (colores a escoger según disponibilidad).</li>
-                        <li><i class="fas fa-check"></i> Barnizado</li>                                       
-                    </ul>
-                    <button type="button" class="cta-button whatsapp-btn" onclick="encargarPorWhatsApp()">
-                        <i class="fab fa-whatsapp"></i>
-                        Encargar por WhatsApp
-                    </button>
-                </div>
-                                                     
-                </div>
-                    </div>                                                    
-
-            <!-- Productos Relacionados -->
-            <div class="productos-similares-section">
-                <h2>Productos Relacionados</h2>
-                <div class="similares-grid">
-                    <a href="llaveros-personalizados.html" class="producto-card-similar">
-                        <div class="card-image">
-                            <img src="../assets/productos/llavero-lunita.webp" alt="Llaveros Personalizados">
-                        </div>
-                        <div class="card-content">
-                            <h3>Llaveros Personalizados</h3>
-                            <p>Desde S/ 35.00</p>
-                        </div>
-                    </a>
-
-                    <a href="bookmarks-personalizados.html" class="producto-card-similar">
-                        <div class="card-image">
-                            <img src="../assets/productos/separador-almendroenflor.webp" alt="Bookmarks Personalizados">
-                        </div>
-                        <div class="card-content">
-                            <h3>Bookmarks Personalizados</h3>
-                            <p> S/ 25.00</p>
-                        </div>
-                    </a>
-
-                    <a href="cuadros-decorativos.html" class="producto-card-similar">
-                        <div class="card-image">
-                            <img src="../assets/productos/decorativo-flores.webp" alt="Cuadros Decorativos">
-                        </div>
-                        <div class="card-content">
-                            <h3>Cuadros Decorativos</h3>
-                            <p>Desde S/ 45.00</p>
-                        </div>
-                    </a>
                 </div>
             </div>
-        </div>
     </section>
 
     <!-- Footer -->
@@ -246,4 +256,5 @@
     <script src="../js/productos.js"></script>
     <script src="../js/menu.js"></script>
 </body>
+
 </html>
